@@ -17,9 +17,9 @@ def failures(case: dict, answer: str) -> list[str]:
 
 def ask(prompt: str) -> str:
     run = subprocess.run(["claude", "-p", prompt, "--allowedTools", "Read,Glob,Grep"],
-                         cwd=ROOT, capture_output=True, text=True, timeout=300)
+                         cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
     if run.returncode:
-        sys.exit(f"claude failed: {(run.stderr or run.stdout).strip()}")
+        sys.exit(f"claude failed: {(run.stdout + run.stderr).strip()}")
     return run.stdout.strip()
 
 
