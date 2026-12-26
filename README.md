@@ -28,3 +28,7 @@ python3 scripts/evals.py               # asks Claude Code each case, read-only
 ```
 
 Python 3.9 or later, no dependency. The evaluations need the `claude` command line and consume tokens.
+
+## License
+
+[MIT](LICENSE)
